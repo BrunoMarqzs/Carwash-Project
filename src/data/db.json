@@ -1,0 +1,275 @@
+{
+  "users": [
+    {
+      "user_id": "5019d1f6-248d-4ca8-882a-b7ff5c64a92a",
+      "name": "Teste",
+      "birth_date": "11/05/2026",
+      "email": "teste@mail.com",
+      "cpf": "12345678901"
+    },
+    {
+      "user_id": "052e1bba-5deb-499e-8f11-d1c747826f38",
+      "name": "Bruno Marques",
+      "birth_date": "25/01/2004",
+      "email": "BrunoMarques@gmail.com",
+      "cpf": "78945632145"
+    },
+    {
+      "user_id": "eff337be-3872-43a0-a5cb-85a24c1186f8",
+      "name": "Labubu",
+      "birth_date": "25/12/2005",
+      "email": "labubonico@gmail.com",
+      "cpf": "66666666666"
+    },
+    {
+      "user_id": "573c5041-20c9-4ddd-8b4f-7c0146ad2349",
+      "name": "Adriana",
+      "birth_date": "09/10/1980",
+      "email": "adrianalima@gmail.com",
+      "cpf": "13456789012"
+    },
+    {
+      "user_id": "9e473d4d-a0d5-419d-b40b-751678e4140f",
+      "name": "Paulo",
+      "birth_date": "23/09/1965",
+      "email": "pauloandre12@gmail.com",
+      "cpf": "89263790812"
+    },
+    {
+      "user_id": "03c23d2e-6396-41e0-b83a-80c6e972aeed",
+      "name": "lúcia",
+      "birth_date": "19/04/1995",
+      "email": "lucia12@gmail.com",
+      "cpf": "12654327890"
+    },
+    {
+      "user_id": "af867681-fe53-49fa-b25f-db3ba609daf1",
+      "name": "Davi",
+      "birth_date": "25/01/2003",
+      "email": "Davibubu@gmail.com",
+      "cpf": "74321968686"
+    },
+    {
+      "user_id": "f7df5cd2-4c36-4242-9a45-d2e145284a20",
+      "name": "Jorge",
+      "birth_date": "26/01/2000",
+      "email": "jorge@gmail.com",
+      "cpf": "45678912389"
+    },
+    {
+      "user_id": "50996d3f-ca61-44e6-99c1-477334ef0caf",
+      "name": "Samira",
+      "birth_date": "25/01/2007",
+      "email": "samira@gmail.com",
+      "cpf": "01867688609"
+    }
+  ],
+  "vehicles": [
+    {
+      "plate": "ABC1D23",
+      "model": "Gol",
+      "color": "Preto",
+      "owner_user_id": "5019d1f6-248d-4ca8-882a-b7ff5c64a92a"
+    },
+    {
+      "plate": "EMY2301",
+      "model": "SW4",
+      "color": "Preta",
+      "owner_user_id": "0d56b172-b9dc-4220-ab9f-7e12c106bfae"
+    },
+    {
+      "plate": "LBB6666",
+      "model": "Fusca",
+      "color": "Rosa",
+      "owner_user_id": "eff337be-3872-43a0-a5cb-85a24c1186f8"
+    },
+    {
+      "plate": "GIO9999",
+      "model": "SUV",
+      "color": "Preto",
+      "owner_user_id": "c6984075-c9bb-40e6-94d8-1246089d6de4"
+    },
+    {
+      "plate": "UXP9080",
+      "model": "Honda Civic",
+      "color": "Branco",
+      "owner_user_id": "9e473d4d-a0d5-419d-b40b-751678e4140f"
+    },
+    {
+      "plate": "UXL8970",
+      "model": "HB20",
+      "color": "vermelho",
+      "owner_user_id": "03c23d2e-6396-41e0-b83a-80c6e972aeed"
+    },
+    {
+      "plate": "YHG2019",
+      "model": "Palio",
+      "color": "prata",
+      "owner_user_id": "c7120f5d-6657-4517-ab02-03b4a3720184"
+    },
+    {
+      "plate": "ENI9284",
+      "model": "corsa",
+      "color": "preto",
+      "owner_user_id": "f45d39bc-b355-42f2-97cc-7d99c4be0de7"
+    },
+    {
+      "plate": "BMEB569",
+      "model": "Creta",
+      "color": "preto",
+      "owner_user_id": "f7df5cd2-4c36-4242-9a45-d2e145284a20"
+    },
+    {
+      "plate": "XYZ1234",
+      "model": "Corolla",
+      "color": "Prata",
+      "owner_user_id": "052e1bba-5deb-499e-8f11-d1c747826f38"
+    },
+    {
+      "plate": "LUC4568",
+      "model": "Jeep",
+      "color": "prata",
+      "owner_user_id": "c6984075-c9bb-40e6-94d8-1246089d6de4"
+    },
+    {
+      "plate": "SAM5899",
+      "model": "Jeep",
+      "color": "Preto",
+      "owner_user_id": "50996d3f-ca61-44e6-99c1-477334ef0caf"
+    }
+  ],
+  "services": [
+    {
+      "service_id": "e825f891-65e8-4b68-bb42-416f66fea79e",
+      "name": "Lavagem simples",
+      "price_brl": 30.0
+    },
+    {
+      "service_id": "ebfca828-3785-4b76-8a40-bb2ffa05873e",
+      "name": "Lavagem completa",
+      "price_brl": 100.0
+    },
+    {
+      "service_id": "ec63a35f-7035-472c-818a-d0f9a845fe15",
+      "name": "Lavagem Simples",
+      "price_brl": 50.0
+    },
+    {
+      "service_id": "8aa88cd8-ba12-48c3-ac13-ec9bdfbdd924",
+      "name": "Lavagem à seco",
+      "price_brl": 50.0
+    },
+    {
+      "service_id": "12b9504d-b82a-4ebb-a86a-c514ddeebd35",
+      "name": "Lavagem",
+      "price_brl": 50.0
+    },
+    {
+      "service_id": "8912039a-26a9-45e0-90bf-6edad85034b7",
+      "name": "Higienização",
+      "price_brl": 80.0
+    },
+    {
+      "service_id": "ef456ab1-78cf-4be8-bd29-7a1758604704",
+      "name": "Polimento",
+      "price_brl": 120.0
+    },
+    {
+      "service_id": "8fbb0e42-250a-4df0-826c-e159db3a43cf",
+      "name": "Polimento",
+      "price_brl": 120.0
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "99fa7c88-8f52-4d68-8e89-4e46b5cf995c",
+      "user_id": "052e1bba-5deb-499e-8f11-d1c747826f38",
+      "vehicle_plate": "XYZ1234",
+      "service_ids": [
+        "ebfca828-3785-4b76-8a40-bb2ffa05873e",
+        "ef456ab1-78cf-4be8-bd29-7a1758604704",
+        "8912039a-26a9-45e0-90bf-6edad85034b7"
+      ],
+      "created_at": "2026-05-11T10:51:36",
+      "total_brl": 300.0
+    },
+    {
+      "order_id": "bfd8181e-6d2e-4fc0-a5bc-de01e887c2ce",
+      "user_id": "03c23d2e-6396-41e0-b83a-80c6e972aeed",
+      "vehicle_plate": "UXL8970",
+      "service_ids": [
+        "ebfca828-3785-4b76-8a40-bb2ffa05873e",
+        "ef456ab1-78cf-4be8-bd29-7a1758604704"
+      ],
+      "created_at": "2026-05-11T10:52:01",
+      "total_brl": 220.0
+    },
+    {
+      "order_id": "34bc3e65-1241-4ddd-95ea-24962b995d2d",
+      "user_id": "50996d3f-ca61-44e6-99c1-477334ef0caf",
+      "vehicle_plate": "SAM5899",
+      "service_ids": [
+        "8aa88cd8-ba12-48c3-ac13-ec9bdfbdd924",
+        "8912039a-26a9-45e0-90bf-6edad85034b7"
+      ],
+      "created_at": "2026-05-11T10:52:48",
+      "total_brl": 130.0
+    }
+  ],
+  "accounts": [
+    {
+      "user_id": "5019d1f6-248d-4ca8-882a-b7ff5c64a92a",
+      "login": "ABCDEFGHIJKL",
+      "password_hash": "8915815ffbf16e6591053774175f125194573377641e0f4113c92dde0e491337",
+      "salt": "f82e88c379a9edb2ea5acf66b39ebf31"
+    },
+    {
+      "user_id": "052e1bba-5deb-499e-8f11-d1c747826f38",
+      "login": "marquezbruno",
+      "password_hash": "53cd761903d66d4cf1693b48a6793e5ef7935be4e4f6010eae5c20f3eb2a86d7",
+      "salt": "f99ccae8b0ebf7e0d4bef59e7b080a21"
+    },
+    {
+      "user_id": "c6984075-c9bb-40e6-94d8-1246089d6de4",
+      "login": "giogiogiogio",
+      "password_hash": "b2c45d4bc942e99a3dec9c375a416b972243c481128e9397b38bce877714a19f",
+      "salt": "8c99e9cd3b5a3f3abee0f51a71911b45"
+    },
+    {
+      "user_id": "22f39f5d-7af8-4ffd-8477-07b21070529d",
+      "login": "lucasleiteat",
+      "password_hash": "8211aea3e1221cded1ab0dfcbbc641b1d2b183374f0f262b7b019b7eddd74ba7",
+      "salt": "f8a3e4b4f8b0f7d97725c7eb424ec90b"
+    },
+    {
+      "user_id": "784a1f61-e1b2-40a9-9acf-9a3cfd5c0928",
+      "login": "jefferreirat",
+      "password_hash": "39286fd5cb5a37d2bbd4f08f37dc4e2d9ca3f5b9d92c8a7d53dd23c645cb3012",
+      "salt": "65f42ab1412bf943624a897ca6210e92"
+    },
+    {
+      "user_id": "573c5041-20c9-4ddd-8b4f-7c0146ad2349",
+      "login": "alm",
+      "password_hash": "3d986d6bdb9e18b3af640679653a6485de0aa6f7918314bf06fbe29d53a99780",
+      "salt": "ae8148d923bcd94d505b5e21f3596241"
+    },
+    {
+      "user_id": "ca99169e-acac-4c2e-905a-83ceeb12581e",
+      "login": "julia",
+      "password_hash": "f5da3185685a2bafd2f66d30e83a2978c256f06985493ea8bf3d2a4ff4a9b09d",
+      "salt": "f94107287f1ba619eb10f59ba5d34acc"
+    },
+    {
+      "user_id": "b60f77c6-d65f-49f7-8ff2-779d3202bfb6",
+      "login": "maria",
+      "password_hash": "63360b648930c07c8fb53f6de09c64723df4a38f6de941cf18b727568c50b2d7",
+      "salt": "53cc7c23e51344050027578a083d527b"
+    },
+    {
+      "user_id": "af867681-fe53-49fa-b25f-db3ba609daf1",
+      "login": "davibubu",
+      "password_hash": "881ca8cbd5e0e02adf9e32bd88e9f49d521376bd633d92240e6179588e87bdd9",
+      "salt": "fe98e537538e23b0883d74880cd747d4"
+    }
+  ]
+}
