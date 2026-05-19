@@ -14,16 +14,23 @@ O projeto possui tres partes principais:
 
 ## Funcionalidades
 
-- Cadastro, edicao e exclusao de usuarios.
+- Cadastro, edicao e exclusao de clientes.
 - Cadastro, edicao e exclusao de servicos.
 - Cadastro, edicao e exclusao de veiculos.
 - Criacao, cancelamento, conclusao e exclusao de ordens de servico.
+- Status real da ordem: `Aberta`, `Em andamento`, `Concluida` e `Cancelada`.
+- Agenda de atendimentos com data/hora.
+- Controle de pagamento: `Pendente` e `Pago`.
 - Regras de exclusao para impedir remover dados que ja estao em uso.
 - Dashboard financeiro com total faturado, quantidade de ordens, clientes e servico mais vendido.
+- Busca, filtros e paginacao nas telas principais.
 - Login no frontend com controle de sessao.
 - Protecao das paginas internas quando o usuario nao esta logado.
 - Autenticacao com token, perfil `admin` e perfil `funcionario`.
 - Permissoes diferentes por perfil de acesso.
+- Separacao entre clientes e contas de acesso: admin/funcionario nao aparecem na lista de clientes.
+- Relatorios de faturamento, servicos mais vendidos, clientes recorrentes e exportacao CSV.
+- Testes automatizados para validacoes e banco SQLite.
 - Persistencia em SQLite.
 - Geracao de relatorios em HTML e TXT.
 
@@ -42,7 +49,7 @@ Requisitos:
 Na raiz do projeto:
 
 ```powershell
-cd C:\Users\bruno\Downloads\Projeto-de-MPS-main\Projeto-de-MPS-main
+cd C:\Users\bruno\Downloads\Carwash-Project
 python -m uvicorn carwash.api.main:app --reload --app-dir src
 ```
 
@@ -63,14 +70,14 @@ http://127.0.0.1:8000/docs
 Em outro terminal:
 
 ```powershell
-cd C:\Users\bruno\Downloads\Projeto-de-MPS-main\Projeto-de-MPS-main\frontend
+cd C:\Users\bruno\Downloads\Carwash-Project\frontend
 npm.cmd run dev
 ```
 
 O sistema web fica disponivel em:
 
 ```text
-http://127.0.0.1:5173
+http://localhost:5173
 ```
 
 ### 3. Rodar a versao CLI
@@ -78,7 +85,7 @@ http://127.0.0.1:5173
 Tambem existe uma interface por terminal:
 
 ```powershell
-cd C:\Users\bruno\Downloads\Projeto-de-MPS-main\Projeto-de-MPS-main
+cd C:\Users\bruno\Downloads\Carwash-Project
 python src\main.py
 ```
 
@@ -117,9 +124,10 @@ O frontend fica em `frontend` e foi feito com React + Vite. Ele possui:
 - tela de criacao de conta;
 - dashboard financeiro;
 - sidebar e navbar;
-- paginas separadas para usuarios, servicos, veiculos e ordens;
+- paginas separadas para clientes, servicos, veiculos, ordens e relatorios;
 - protecao de rotas por sessao salva no navegador.
 - envio de token nas chamadas para a API.
+- filtros, busca, paginacao e mensagens visuais de confirmacao.
 
 ---
 
@@ -142,7 +150,7 @@ Permissoes:
 - **Admin**: acessa dashboard, usuarios, servicos, veiculos e ordens. Pode criar,
   editar e excluir cadastros.
 - **Funcionario**: acessa dashboard e ordens. Pode criar ordens e alterar status
-  para concluida ou cancelada.
+  para em andamento, concluida ou cancelada, alem de marcar pagamento como pago.
 
 As rotas tambem sao protegidas no backend. Portanto, esconder botoes no frontend
 nao e a unica protecao: a API tambem bloqueia acessos sem token ou sem permissao.
@@ -177,6 +185,10 @@ Tabelas principais:
 Na tabela `accounts`, cada conta possui um campo `role`, usado para diferenciar
 admin e funcionario.
 
+Usuarios que possuem conta em `accounts` sao tratados como usuarios internos do
+sistema. Por isso, eles nao aparecem na tela de clientes. A tela de clientes
+mostra apenas os clientes do lava jato.
+
 ---
 
 ## Deploy
@@ -207,7 +219,11 @@ VITE_API_URL=https://url-do-backend-online
 
 ## Prints do Sistema
 
-Adicione os prints na pasta `docs/prints` usando os nomes abaixo:
+Os prints ainda nao estao versionados no projeto. Por isso eles nao aparecem no
+README neste momento: a pasta `docs/prints` existe, mas esta vazia.
+
+Para adicionar os prints, salve as imagens na pasta `docs/prints` usando estes
+nomes:
 
 ```text
 docs/prints/login.png
@@ -218,31 +234,18 @@ docs/prints/veiculos.png
 docs/prints/ordens.png
 ```
 
-Quando os arquivos estiverem na pasta, eles aparecem aqui:
+Enquanto os arquivos nao forem adicionados, o GitHub nao consegue exibir as
+imagens. Quando os prints reais estiverem salvos com esses nomes, os links
+abaixo poderao ser trocados por imagens Markdown.
 
-### Login
-
-![Tela de login](docs/prints/login.png)
-
-### Dashboard
-
-![Dashboard financeiro](docs/prints/dashboard.png)
-
-### Usuarios
-
-![Pagina de usuarios](docs/prints/usuarios.png)
-
-### Servicos
-
-![Pagina de servicos](docs/prints/servicos.png)
-
-### Veiculos
-
-![Pagina de veiculos](docs/prints/veiculos.png)
-
-### Ordens
-
-![Pagina de ordens](docs/prints/ordens.png)
+| Tela | Arquivo esperado |
+| --- | --- |
+| Login | `docs/prints/login.png` |
+| Dashboard | `docs/prints/dashboard.png` |
+| Clientes | `docs/prints/usuarios.png` |
+| Servicos | `docs/prints/servicos.png` |
+| Veiculos | `docs/prints/veiculos.png` |
+| Ordens | `docs/prints/ordens.png` |
 
 ---
 
@@ -265,8 +268,44 @@ Quando os arquivos estiverem na pasta, eles aparecem aqui:
 - Nao e possivel excluir servico usado em ordem.
 - Nao e possivel excluir veiculo usado em ordem.
 - Uma ordem precisa ter usuario, veiculo e pelo menos um servico.
-- Ordens podem ficar com status `Aberta`, `Concluida` ou `Cancelada`.
+- Ordens podem ficar com status `Aberta`, `Em andamento`, `Concluida` ou `Cancelada`.
+- Ordens podem ter data/hora de agendamento.
+- Ordens podem ter pagamento `Pendente` ou `Pago`.
 - Ordens canceladas nao entram no total faturado do dashboard.
+
+---
+
+## Relatorios
+
+A tela de relatorios permite consultar:
+
+- faturamento por periodo;
+- quantidade de ordens;
+- pagamentos pagos e pendentes;
+- servicos mais vendidos;
+- clientes recorrentes;
+- exportacao CSV das ordens.
+
+Endpoints principais:
+
+```text
+GET /reports/summary
+GET /reports/orders.csv
+```
+
+---
+
+## Testes Automatizados
+
+Os testes ficam na pasta `tests`.
+
+Para executar:
+
+```powershell
+cd C:\Users\bruno\Downloads\Carwash-Project
+$env:PYTHONPATH='src'
+python -m unittest discover -s tests
+```
 
 ---
 
@@ -296,7 +335,7 @@ As senhas sao armazenadas com hash PBKDF2-HMAC-SHA256 e salt.
 ## Estrutura do Projeto
 
 ```text
-Projeto-de-MPS-main/
+Carwash-Project/
   frontend/
     src/
       components/
@@ -335,4 +374,4 @@ Projeto-de-MPS-main/
 - O sistema pode ser executado pela interface web ou pela CLI.
 - O banco principal e o SQLite.
 - O frontend depende da API rodando em `http://127.0.0.1:8000`.
-- A interface web fica em `http://127.0.0.1:5173`.
+- A interface web fica em `http://localhost:5173`.
