@@ -8,7 +8,13 @@ function VehicleForm({
 }) {
   return (
     <section className="card">
-      <h2>{isEditing ? "Editar veiculo" : "Cadastrar veiculo"}</h2>
+      <div className="card-heading">
+        <span className="card-kicker">
+          {isEditing ? "Atualizacao" : "Novo veiculo"}
+        </span>
+        <h2>{isEditing ? "Editar veiculo" : "Cadastrar veiculo"}</h2>
+        <p>Vincule o veiculo ao cliente responsavel.</p>
+      </div>
 
       <form onSubmit={onSubmit} className="form">
         <select

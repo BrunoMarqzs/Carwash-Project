@@ -1,7 +1,11 @@
 function UserForm({ form, message, onChange, onSubmit }) {
   return (
     <section className="card">
-      <h2>Cadastrar usuario</h2>
+      <div className="card-heading">
+        <span className="card-kicker">Novo cadastro</span>
+        <h2>Cadastrar usuario</h2>
+        <p>Adicione os dados essenciais do cliente.</p>
+      </div>
 
       <form onSubmit={onSubmit} className="form">
         <input

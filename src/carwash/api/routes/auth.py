@@ -1,3 +1,6 @@
+import hmac
+import os
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
@@ -7,6 +10,7 @@ from carwash.services.auth_service import AuthService
 from carwash.services.carwash_service import CarWashService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+ADMIN_REGISTRATION_TOKEN = os.getenv("CARWASH_ADMIN_TOKEN", "1234")
 
 carwash_service = CarWashService()
 auth_service = AuthService(
@@ -28,6 +32,7 @@ class RegisterRequest(BaseModel):
     login: str
     password: str
     role: str = "funcionario"
+    admin_token: str | None = None
 
 
 @router.post("/login")
@@ -57,6 +62,15 @@ def login(credentials: LoginRequest):
 
 @router.post("/register")
 def register(account_data: RegisterRequest):
+    if account_data.role == "admin" and not hmac.compare_digest(
+        account_data.admin_token or "",
+        ADMIN_REGISTRATION_TOKEN,
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Token de administrador invalido.",
+        )
+
     ok, msg, user = carwash_service.register_user(
         account_data.name,
         account_data.birth_date,

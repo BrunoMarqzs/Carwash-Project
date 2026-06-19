@@ -1,7 +1,13 @@
 function ServiceList({ services, onDeleteService, onEditService }) {
   return (
     <section className="card">
-      <h2>Servicos cadastrados</h2>
+      <div className="list-heading">
+        <div>
+          <span className="card-kicker">Catalogo</span>
+          <h2>Servicos cadastrados</h2>
+        </div>
+        <span className="count-badge">{services.length}</span>
+      </div>
 
       {services.length === 0 ? (
         <p>Nenhum servico encontrado.</p>
@@ -14,19 +20,22 @@ function ServiceList({ services, onDeleteService, onEditService }) {
                 <span>R$ {Number(service.price_brl).toFixed(2)}</span>
               </div>
 
-              <button
-                className="edit-button"
-                onClick={() => onEditService(service)}
-              >
-                Editar
-              </button>
-
-              <button
-                className="delete-button"
-                onClick={() => onDeleteService(service.service_id)}
-              >
-                Excluir
-              </button>
+              <div className="item-actions">
+                <button
+                  type="button"
+                  className="edit-button"
+                  onClick={() => onEditService(service)}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="delete-button"
+                  onClick={() => onDeleteService(service.service_id)}
+                >
+                  Excluir
+                </button>
+              </div>
             </li>
           ))}
         </ul>

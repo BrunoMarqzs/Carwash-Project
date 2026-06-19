@@ -29,7 +29,13 @@ function OrderList({
 
   return (
     <section className="card">
-      <h2>{title}</h2>
+      <div className="list-heading">
+        <div>
+          <span className="card-kicker">Acompanhamento</span>
+          <h2>{title}</h2>
+        </div>
+        <span className="count-badge">{orders.length}</span>
+      </div>
 
       {orders.length === 0 ? (
         <p>Nenhuma ordem encontrada.</p>
@@ -73,6 +79,7 @@ function OrderList({
                   {!isCanceled && !isCompleted && (
                     <>
                       <button
+                        type="button"
                         className="complete-button"
                         onClick={() =>
                           onUpdateOrderStatus(order.order_id, "Concluida")
@@ -82,6 +89,7 @@ function OrderList({
                       </button>
 
                       <button
+                        type="button"
                         className="cancel-button"
                         onClick={() =>
                           onUpdateOrderStatus(order.order_id, "Cancelada")
@@ -94,6 +102,7 @@ function OrderList({
 
                   {onDeleteOrder && (
                     <button
+                      type="button"
                       className="delete-button"
                       onClick={() => onDeleteOrder(order.order_id)}
                     >

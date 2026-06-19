@@ -7,7 +7,13 @@ function ServiceForm({
 }) {
   return (
     <section className="card">
-      <h2>{isEditing ? "Editar servico" : "Cadastrar servico"}</h2>
+      <div className="card-heading">
+        <span className="card-kicker">
+          {isEditing ? "Atualizacao" : "Novo servico"}
+        </span>
+        <h2>{isEditing ? "Editar servico" : "Cadastrar servico"}</h2>
+        <p>Defina o nome e o valor cobrado pelo atendimento.</p>
+      </div>
 
       <form onSubmit={onSubmit} className="form">
         <input

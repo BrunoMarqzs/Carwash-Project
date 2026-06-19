@@ -18,6 +18,7 @@ Variaveis de ambiente recomendadas:
 
 ```text
 CARWASH_SECRET_KEY=uma-chave-grande-e-secreta
+CARWASH_ADMIN_TOKEN=troque-o-token-inicial-1234
 CARWASH_ALLOWED_ORIGINS=https://url-do-frontend-online
 ```
 

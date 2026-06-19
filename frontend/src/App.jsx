@@ -15,13 +15,15 @@ import OrderList from "./components/OrderList";
 import "./App.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API_CONNECTION_ERROR =
+  "Nao foi possivel conectar ao servidor. Verifique se o backend esta ativo e tente novamente.";
 
 const pages = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "users", label: "Usuarios", adminOnly: true },
-  { id: "services", label: "Servicos", adminOnly: true },
-  { id: "vehicles", label: "Veiculos", adminOnly: true },
-  { id: "orders", label: "Ordens" },
+  { id: "dashboard", label: "Dashboard", icon: "⌂" },
+  { id: "users", label: "Usuarios", icon: "U", adminOnly: true },
+  { id: "services", label: "Servicos", icon: "S", adminOnly: true },
+  { id: "vehicles", label: "Veiculos", icon: "V", adminOnly: true },
+  { id: "orders", label: "Ordens", icon: "O" },
 ];
 
 function App() {
@@ -78,6 +80,8 @@ function App() {
     cpf: "",
     login: "",
     password: "",
+    role: "funcionario",
+    admin_token: "",
   });
 
   const [userMessage, setUserMessage] = useState("");
@@ -133,6 +137,11 @@ function App() {
 
   const isAdmin = authUser?.role === "admin";
   const availablePages = pages.filter((page) => !page.adminOnly || isAdmin);
+  const effectiveActivePage = availablePages.some(
+    (page) => page.id === activePage
+  )
+    ? activePage
+    : "dashboard";
 
   async function readApiMessage(response, fallback) {
     const data = await response.json();
@@ -242,23 +251,68 @@ function App() {
       return;
     }
 
-    loadUsers();
-    loadServices();
-    loadVehicles();
-    loadOrders();
-  }, [authUser]);
+    let cancelled = false;
+    const headers = {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${authToken}`,
+    };
 
-  useEffect(() => {
-    if (!authUser) {
-      return;
-    }
+    const loadResource = (path, onSuccess, onFailure) =>
+      fetch(`${API_URL}${path}`, { headers })
+        .then((response) => response.json())
+        .then((data) => {
+          if (!cancelled) {
+            onSuccess(data);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            onFailure();
+          }
+        });
 
-    const canAccessPage = availablePages.some((page) => page.id === activePage);
+    const requests = [
+      loadResource("/users", setUsers, () => {
+        setUsers([]);
+        setUserMessage(
+          "API indisponivel. Inicie o backend em http://127.0.0.1:8000."
+        );
+      }),
+      loadResource("/services", setServices, () => {
+        setServices([]);
+        setServiceMessage(
+          "API indisponivel. Inicie o backend em http://127.0.0.1:8000."
+        );
+      }),
+      loadResource("/vehicles", setVehicles, () => {
+        setVehicles([]);
+        setVehicleMessage(
+          "API indisponivel. Inicie o backend em http://127.0.0.1:8000."
+        );
+      }),
+      loadResource(
+        "/orders",
+        (data) => {
+          const sortedOrders = [...data].sort((a, b) => {
+            return new Date(b.created_at) - new Date(a.created_at);
+          });
+          setOrders(sortedOrders);
+        },
+        () => {
+          setOrders([]);
+          setOrderMessage(
+            "API indisponivel. Inicie o backend em http://127.0.0.1:8000."
+          );
+        }
+      ),
+    ];
 
-    if (!canAccessPage) {
-      setActivePage("dashboard");
-    }
-  }, [activePage, authUser, availablePages]);
+    void Promise.all(requests);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [authToken, authUser]);
 
   function handleLoginChange(event) {
     const { name, value } = event.target;
@@ -287,7 +341,11 @@ function App() {
       setAuthUser(data.user || { user_id: data.user_id });
       setLoginForm({ login: "", password: "" });
     } catch (error) {
-      setLoginMessage(error.message || "Erro ao fazer login.");
+      setLoginMessage(
+        error instanceof TypeError
+          ? API_CONNECTION_ERROR
+          : error.message || "Erro ao fazer login."
+      );
     }
   }
 
@@ -314,9 +372,14 @@ function App() {
         login: "",
         password: "",
         role: "funcionario",
+        admin_token: "",
       });
     } catch (error) {
-      setLoginMessage(error.message || "Erro ao criar conta.");
+      setLoginMessage(
+        error instanceof TypeError
+          ? API_CONNECTION_ERROR
+          : error.message || "Erro ao criar conta."
+      );
     }
   }
 
@@ -654,7 +717,10 @@ function App() {
       <div className="page-stack">
         <section className="summary-grid">
           <article className="summary-card summary-primary">
-            <span>Total faturado</span>
+            <div className="summary-card-heading">
+              <span>Total faturado</span>
+              <span className="summary-icon">R$</span>
+            </div>
             <strong>
               {dashboard.totalRevenue.toLocaleString("pt-BR", {
                 style: "currency",
@@ -664,17 +730,26 @@ function App() {
           </article>
 
           <article className="summary-card">
-            <span>Ordens</span>
+            <div className="summary-card-heading">
+              <span>Ordens</span>
+              <span className="summary-icon">OS</span>
+            </div>
             <strong>{dashboard.orderCount}</strong>
           </article>
 
           <article className="summary-card">
-            <span>Clientes</span>
+            <div className="summary-card-heading">
+              <span>Clientes</span>
+              <span className="summary-icon">CL</span>
+            </div>
             <strong>{dashboard.customerCount}</strong>
           </article>
 
           <article className="summary-card">
-            <span>Servico mais vendido</span>
+            <div className="summary-card-heading">
+              <span>Servico mais vendido</span>
+              <span className="summary-icon">TOP</span>
+            </div>
             <strong>{dashboard.topServiceName}</strong>
             <small>{dashboard.topServiceCount} venda(s)</small>
           </article>
@@ -718,11 +793,11 @@ function App() {
   }
 
   function renderPage() {
-    if (activePage === "dashboard") {
+    if (effectiveActivePage === "dashboard") {
       return renderDashboard();
     }
 
-    if (activePage === "users") {
+    if (effectiveActivePage === "users") {
       return (
         <div className="page-grid">
           <UserForm
@@ -741,7 +816,7 @@ function App() {
       );
     }
 
-    if (activePage === "services") {
+    if (effectiveActivePage === "services") {
       return (
         <div className="page-grid">
           <ServiceForm
@@ -760,7 +835,7 @@ function App() {
       );
     }
 
-    if (activePage === "vehicles") {
+    if (effectiveActivePage === "vehicles") {
       return (
         <div className="page-grid">
           <VehicleForm
@@ -814,8 +889,13 @@ function App() {
             <span className="brand-mark">CW</span>
             <div>
               <strong>CarWash</strong>
-              <small>Acesso administrativo</small>
+              <small>Gestao simples para sua operacao</small>
             </div>
+          </div>
+          <div className="auth-intro">
+            <span>Bem-vindo</span>
+            <h1>Entre no seu painel</h1>
+            <p>Acompanhe clientes, veiculos e ordens em um so lugar.</p>
           </div>
 
           <div className="auth-tabs">
@@ -914,6 +994,17 @@ function App() {
                 <option value="funcionario">Funcionario</option>
                 <option value="admin">Admin</option>
               </select>
+              {registerForm.role === "admin" && (
+                <input
+                  name="admin_token"
+                  type="password"
+                  inputMode="numeric"
+                  placeholder="Token de administrador"
+                  value={registerForm.admin_token}
+                  onChange={handleRegisterChange}
+                  required
+                />
+              )}
               <button type="submit">Criar conta</button>
             </form>
           )}
@@ -924,7 +1015,9 @@ function App() {
     );
   }
 
-  const currentPage = availablePages.find((page) => page.id === activePage);
+  const currentPage = availablePages.find(
+    (page) => page.id === effectiveActivePage
+  );
 
   if (!authReady) {
     return (
@@ -961,14 +1054,21 @@ function App() {
           {availablePages.map((page) => (
             <button
               key={page.id}
-              className={activePage === page.id ? "active" : ""}
+              className={effectiveActivePage === page.id ? "active" : ""}
               onClick={() => setActivePage(page.id)}
               type="button"
             >
-              {page.label}
+              <span className="nav-icon" aria-hidden="true">
+                {page.icon}
+              </span>
+              <span>{page.label}</span>
             </button>
           ))}
         </nav>
+        <div className="sidebar-footer">
+          <span className="online-dot" />
+          Sistema operacional
+        </div>
       </aside>
 
       <main className="main-area">
@@ -978,10 +1078,15 @@ function App() {
             <h1>{currentPage?.label || "Dashboard"}</h1>
           </div>
           <div className="topbar-meta">
-            <span>{authUser.name || "Sessao ativa"}</span>
-            <span>{isAdmin ? "Admin" : "Funcionario"}</span>
-            <span>{users.length} clientes</span>
-            <span>{orders.length} ordens</span>
+            <div className="user-chip">
+              <span className="user-avatar">
+                {(authUser.name || "U").charAt(0).toUpperCase()}
+              </span>
+              <div>
+                <strong>{authUser.name || "Sessao ativa"}</strong>
+                <small>{isAdmin ? "Administrador" : "Funcionario"}</small>
+              </div>
+            </div>
             <button type="button" onClick={handleLogout}>
               Sair
             </button>

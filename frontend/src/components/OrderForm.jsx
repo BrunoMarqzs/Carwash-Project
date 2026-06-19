@@ -14,7 +14,11 @@ function OrderForm({
 
   return (
     <section className="card">
-      <h2>Criar ordem de servico</h2>
+      <div className="card-heading">
+        <span className="card-kicker">Novo atendimento</span>
+        <h2>Criar ordem de servico</h2>
+        <p>Selecione cliente, veiculo e servicos desejados.</p>
+      </div>
 
       <form onSubmit={onSubmit} className="form">
         <select

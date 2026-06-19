@@ -1,7 +1,13 @@
 function UserList({ users, onDeleteUser, onEditUser, onUndoUser }) {
   return (
     <section className="card">
-      <h2>Usuarios cadastrados</h2>
+      <div className="list-heading">
+        <div>
+          <span className="card-kicker">Base de clientes</span>
+          <h2>Usuarios cadastrados</h2>
+        </div>
+        <span className="count-badge">{users.length}</span>
+      </div>
 
       {users.length === 0 ? (
         <p>Nenhum usuario encontrado.</p>
@@ -15,23 +21,29 @@ function UserList({ users, onDeleteUser, onEditUser, onUndoUser }) {
                 <span>{user.birth_date}</span>
               </div>
 
-              <button className="edit-button" onClick={() => onEditUser(user)}>
-                Editar
-              </button>
-
-              <button
-                className="undo-button"
-                onClick={() => onUndoUser(user.user_id)}
-              >
-                Desfazer edicao
-              </button>
-
-              <button
-                className="delete-button"
-                onClick={() => onDeleteUser(user.user_id)}
-              >
-                Excluir
-              </button>
+              <div className="item-actions">
+                <button
+                  type="button"
+                  className="edit-button"
+                  onClick={() => onEditUser(user)}
+                >
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="undo-button"
+                  onClick={() => onUndoUser(user.user_id)}
+                >
+                  Desfazer
+                </button>
+                <button
+                  type="button"
+                  className="delete-button"
+                  onClick={() => onDeleteUser(user.user_id)}
+                >
+                  Excluir
+                </button>
+              </div>
             </li>
           ))}
         </ul>
