@@ -19,7 +19,7 @@ const API_CONNECTION_ERROR =
   "Nao foi possivel conectar ao servidor. Verifique se o backend esta ativo e tente novamente.";
 
 const pages = [
-  { id: "dashboard", label: "Dashboard", icon: "⌂" },
+  { id: "dashboard", label: "Dashboard", icon: "D" },
   { id: "users", label: "Usuarios", icon: "U", adminOnly: true },
   { id: "services", label: "Servicos", icon: "S", adminOnly: true },
   { id: "vehicles", label: "Veiculos", icon: "V", adminOnly: true },
@@ -33,6 +33,7 @@ function App() {
   const [authToken, setAuthToken] = useState("");
   const [authMode, setAuthMode] = useState("login");
   const [loginMessage, setLoginMessage] = useState("");
+  const [pendingAction, setPendingAction] = useState("");
   const [users, setUsers] = useState([]);
   const [services, setServices] = useState([]);
   const [vehicles, setVehicles] = useState([]);
@@ -98,34 +99,10 @@ function App() {
       return sum + Number(order.total_brl || 0);
     }, 0);
 
-    const serviceSales = new Map();
-
-    billableOrders.forEach((order) => {
-      (order.service_ids || []).forEach((serviceId) => {
-        serviceSales.set(serviceId, (serviceSales.get(serviceId) || 0) + 1);
-      });
-    });
-
-    let topServiceId = null;
-    let topServiceCount = 0;
-
-    serviceSales.forEach((count, serviceId) => {
-      if (count > topServiceCount) {
-        topServiceId = serviceId;
-        topServiceCount = count;
-      }
-    });
-
-    const topService = services.find(
-      (service) => service.service_id === topServiceId
-    );
-
     return {
       totalRevenue,
       orderCount: orders.length,
       customerCount: users.length,
-      topServiceName: topService ? topService.name : "Sem vendas",
-      topServiceCount,
       openOrders: orders.filter((order) => (order.status || "Aberta") === "Aberta")
         .length,
       completedOrders: orders.filter((order) => order.status === "Concluida")
@@ -133,7 +110,7 @@ function App() {
       canceledOrders: orders.filter((order) => order.status === "Cancelada")
         .length,
     };
-  }, [orders, services, users]);
+  }, [orders, users]);
 
   const isAdmin = authUser?.role === "admin";
   const availablePages = pages.filter((page) => !page.adminOnly || isAdmin);
@@ -327,6 +304,7 @@ function App() {
   async function handleLoginSubmit(event) {
     event.preventDefault();
     setLoginMessage("");
+    setPendingAction("auth");
 
     try {
       const response = await fetch(`${API_URL}/auth/login`, {
@@ -346,12 +324,15 @@ function App() {
           ? API_CONNECTION_ERROR
           : error.message || "Erro ao fazer login."
       );
+    } finally {
+      setPendingAction("");
     }
   }
 
   async function handleRegisterSubmit(event) {
     event.preventDefault();
     setLoginMessage("");
+    setPendingAction("auth");
 
     try {
       const response = await fetch(`${API_URL}/auth/register`, {
@@ -380,6 +361,8 @@ function App() {
           ? API_CONNECTION_ERROR
           : error.message || "Erro ao criar conta."
       );
+    } finally {
+      setPendingAction("");
     }
   }
 
@@ -432,6 +415,7 @@ function App() {
 
   async function handleUserSubmit(event) {
     event.preventDefault();
+    setPendingAction("user");
 
     try {
       if (editingUserId) {
@@ -463,6 +447,8 @@ function App() {
       await loadUsers();
     } catch (error) {
       setUserMessage(error.message || "Erro ao salvar usuario.");
+    } finally {
+      setPendingAction("");
     }
   }
 
@@ -516,6 +502,7 @@ function App() {
 
   async function handleServiceSubmit(event) {
     event.preventDefault();
+    setPendingAction("service");
 
     try {
       const response = await fetch(
@@ -539,6 +526,8 @@ function App() {
       await loadServices();
     } catch (error) {
       setServiceMessage(error.message || "Erro ao salvar servico.");
+    } finally {
+      setPendingAction("");
     }
   }
 
@@ -575,6 +564,7 @@ function App() {
 
   async function handleVehicleSubmit(event) {
     event.preventDefault();
+    setPendingAction("vehicle");
 
     try {
       const response = await fetch(
@@ -603,6 +593,8 @@ function App() {
       await loadVehicles();
     } catch (error) {
       setVehicleMessage(error.message || "Erro ao salvar veiculo.");
+    } finally {
+      setPendingAction("");
     }
   }
 
@@ -657,6 +649,8 @@ function App() {
       return;
     }
 
+    setPendingAction("order");
+
     try {
       const response = await fetch(`${API_URL}/orders`, {
         method: "POST",
@@ -670,6 +664,8 @@ function App() {
       await loadOrders();
     } catch (error) {
       setOrderMessage(error.message || "Erro ao criar ordem.");
+    } finally {
+      setPendingAction("");
     }
   }
 
@@ -745,21 +741,12 @@ function App() {
             <strong>{dashboard.customerCount}</strong>
           </article>
 
-          <article className="summary-card">
-            <div className="summary-card-heading">
-              <span>Servico mais vendido</span>
-              <span className="summary-icon">TOP</span>
-            </div>
-            <strong>{dashboard.topServiceName}</strong>
-            <small>{dashboard.topServiceCount} venda(s)</small>
-          </article>
         </section>
 
         <section className="panel">
           <div className="section-heading">
             <div>
               <h2>Resumo operacional</h2>
-              <p>Status das ordens registradas no sistema.</p>
             </div>
           </div>
 
@@ -803,6 +790,7 @@ function App() {
           <UserForm
             form={userForm}
             message={userMessage}
+            isSubmitting={pendingAction === "user"}
             onChange={handleUserChange}
             onSubmit={handleUserSubmit}
           />
@@ -823,6 +811,7 @@ function App() {
             serviceForm={serviceForm}
             serviceMessage={serviceMessage}
             isEditing={Boolean(editingServiceId)}
+            isSubmitting={pendingAction === "service"}
             onChange={handleServiceChange}
             onSubmit={handleServiceSubmit}
           />
@@ -843,6 +832,7 @@ function App() {
             users={users}
             vehicleMessage={vehicleMessage}
             isEditing={Boolean(editingVehiclePlate)}
+            isSubmitting={pendingAction === "vehicle"}
             onChange={handleVehicleChange}
             onSubmit={handleVehicleSubmit}
           />
@@ -863,6 +853,7 @@ function App() {
           vehicles={vehicles}
           services={services}
           orderMessage={orderMessage}
+          isSubmitting={pendingAction === "order"}
           onChange={handleOrderChange}
           onServiceToggle={handleServiceToggle}
           onSubmit={handleOrderSubmit}
@@ -889,13 +880,10 @@ function App() {
             <span className="brand-mark">CW</span>
             <div>
               <strong>CarWash</strong>
-              <small>Gestao simples para sua operacao</small>
             </div>
           </div>
           <div className="auth-intro">
-            <span>Bem-vindo</span>
             <h1>Entre no seu painel</h1>
-            <p>Acompanhe clientes, veiculos e ordens em um so lugar.</p>
           </div>
 
           <div className="auth-tabs">
@@ -938,7 +926,9 @@ function App() {
                 onChange={handleLoginChange}
                 required
               />
-              <button type="submit">Entrar</button>
+              <button type="submit" disabled={pendingAction === "auth"}>
+                {pendingAction === "auth" ? "Entrando..." : "Entrar"}
+              </button>
             </form>
           ) : (
             <form className="form" onSubmit={handleRegisterSubmit}>
@@ -1005,7 +995,9 @@ function App() {
                   required
                 />
               )}
-              <button type="submit">Criar conta</button>
+              <button type="submit" disabled={pendingAction === "auth"}>
+                {pendingAction === "auth" ? "Criando..." : "Criar conta"}
+              </button>
             </form>
           )}
 
@@ -1046,7 +1038,6 @@ function App() {
           <span className="brand-mark">CW</span>
           <div>
             <strong>CarWash</strong>
-            <small>Gestao operacional</small>
           </div>
         </div>
 
@@ -1065,16 +1056,11 @@ function App() {
             </button>
           ))}
         </nav>
-        <div className="sidebar-footer">
-          <span className="online-dot" />
-          Sistema operacional
-        </div>
       </aside>
 
       <main className="main-area">
         <header className="topbar">
           <div>
-            <span className="eyebrow">Painel administrativo</span>
             <h1>{currentPage?.label || "Dashboard"}</h1>
           </div>
           <div className="topbar-meta">

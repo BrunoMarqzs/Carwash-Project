@@ -3,7 +3,6 @@ function UserList({ users, onDeleteUser, onEditUser, onUndoUser }) {
     <section className="card">
       <div className="list-heading">
         <div>
-          <span className="card-kicker">Base de clientes</span>
           <h2>Usuarios cadastrados</h2>
         </div>
         <span className="count-badge">{users.length}</span>

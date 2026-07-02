@@ -4,14 +4,14 @@ import base64
 import hashlib
 import hmac
 import json
-import os
 import time
 from typing import Callable
 
 from fastapi import Depends, Header, HTTPException
 
+from carwash.config import get_required_setting
 
-SECRET_KEY = os.getenv("CARWASH_SECRET_KEY", "dev-carwash-secret-change-me")
+SECRET_KEY = get_required_setting("CARWASH_SECRET_KEY")
 TOKEN_TTL_SECONDS = 60 * 60 * 8
 
 

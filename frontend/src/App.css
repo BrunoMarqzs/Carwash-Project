@@ -384,7 +384,7 @@ h2 {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -629,6 +629,12 @@ h2 {
   transform: translateY(-1px);
 }
 
+.form > button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
 .message {
   margin-top: 14px;
   padding: 11px 13px;
@@ -823,7 +829,7 @@ h2 {
   color: #287456 !important;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 900px) {
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

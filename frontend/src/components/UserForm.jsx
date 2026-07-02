@@ -1,10 +1,8 @@
-function UserForm({ form, message, onChange, onSubmit }) {
+function UserForm({ form, message, isSubmitting, onChange, onSubmit }) {
   return (
     <section className="card">
       <div className="card-heading">
-        <span className="card-kicker">Novo cadastro</span>
         <h2>Cadastrar usuario</h2>
-        <p>Adicione os dados essenciais do cliente.</p>
       </div>
 
       <form onSubmit={onSubmit} className="form">
@@ -40,7 +38,9 @@ function UserForm({ form, message, onChange, onSubmit }) {
           required
         />
 
-        <button type="submit">Cadastrar usuario</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Salvando..." : "Cadastrar"}
+        </button>
       </form>
 
       {message && <p className="message">{message}</p>}

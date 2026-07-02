@@ -3,17 +3,14 @@ function VehicleForm({
   users,
   vehicleMessage,
   isEditing,
+  isSubmitting,
   onChange,
   onSubmit,
 }) {
   return (
     <section className="card">
       <div className="card-heading">
-        <span className="card-kicker">
-          {isEditing ? "Atualizacao" : "Novo veiculo"}
-        </span>
         <h2>{isEditing ? "Editar veiculo" : "Cadastrar veiculo"}</h2>
-        <p>Vincule o veiculo ao cliente responsavel.</p>
       </div>
 
       <form onSubmit={onSubmit} className="form">
@@ -57,8 +54,8 @@ function VehicleForm({
           required
         />
 
-        <button type="submit">
-          {isEditing ? "Salvar veiculo" : "Cadastrar veiculo"}
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Salvando..." : isEditing ? "Salvar" : "Cadastrar"}
         </button>
       </form>
 

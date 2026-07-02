@@ -31,7 +31,6 @@ function OrderList({
     <section className="card">
       <div className="list-heading">
         <div>
-          <span className="card-kicker">Acompanhamento</span>
           <h2>{title}</h2>
         </div>
         <span className="count-badge">{orders.length}</span>
@@ -41,39 +40,27 @@ function OrderList({
         <p>Nenhuma ordem encontrada.</p>
       ) : (
         <ul className="user-list">
-          {orders.map((order, index) => {
+          {orders.map((order) => {
             const status = order.status || "Aberta";
             const isCanceled = status === "Cancelada";
             const isCompleted = status === "Concluida";
 
             return (
-              <li key={order.order_id || index} className="user-item">
+              <li key={order.order_id} className="user-item">
                 <div>
                   <strong>
                     Ordem #
-                    {order.order_id ? order.order_id.slice(0, 8) : index + 1}
+                    {order.order_id.slice(0, 8)}
                   </strong>
                   <span className={`status-badge status-${status.toLowerCase()}`}>
                     {status}
                   </span>
                 </div>
 
-                <span>Cliente: {getUserName(order.user_id)}</span>
-                <span>Veiculo: {getVehicleLabel(order.vehicle_plate)}</span>
-                <span>Total: R$ {Number(order.total_brl).toFixed(2)}</span>
-                <span>Data: {order.created_at}</span>
-
-                <div>
-                  <strong>Servicos:</strong>
-
-                  <ul>
-                    {getServiceNames(order.service_ids).map(
-                      (serviceName, serviceIndex) => (
-                        <li key={serviceIndex}>{serviceName}</li>
-                      )
-                    )}
-                  </ul>
-                </div>
+                <span>{getUserName(order.user_id)}</span>
+                <span>{getVehicleLabel(order.vehicle_plate)}</span>
+                <strong>R$ {Number(order.total_brl).toFixed(2)}</strong>
+                <span>{getServiceNames(order.service_ids).join(", ")}</span>
 
                 <div className="button-row">
                   {!isCanceled && !isCompleted && (

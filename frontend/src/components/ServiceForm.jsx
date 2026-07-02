@@ -2,17 +2,14 @@ function ServiceForm({
   serviceForm,
   serviceMessage,
   isEditing,
+  isSubmitting,
   onChange,
   onSubmit,
 }) {
   return (
     <section className="card">
       <div className="card-heading">
-        <span className="card-kicker">
-          {isEditing ? "Atualizacao" : "Novo servico"}
-        </span>
         <h2>{isEditing ? "Editar servico" : "Cadastrar servico"}</h2>
-        <p>Defina o nome e o valor cobrado pelo atendimento.</p>
       </div>
 
       <form onSubmit={onSubmit} className="form">
@@ -34,8 +31,8 @@ function ServiceForm({
           required
         />
 
-        <button type="submit">
-          {isEditing ? "Salvar servico" : "Cadastrar servico"}
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Salvando..." : isEditing ? "Salvar" : "Cadastrar"}
         </button>
       </form>
 

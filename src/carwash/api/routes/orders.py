@@ -3,7 +3,7 @@ from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from carwash.api.security import get_current_user, require_admin
+from carwash.api.security import get_current_user, require_admin, require_roles
 from carwash.services.carwash_service import CarWashService
 
 router = APIRouter()
@@ -28,7 +28,10 @@ def get_orders(_current_user: dict = Depends(get_current_user)):
 
 
 @router.post("/orders")
-def create_order(order: OrderCreate, _current_user: dict = Depends(get_current_user)):
+def create_order(
+    order: OrderCreate,
+    _current_user: dict = Depends(require_roles("admin", "funcionario")),
+):
     ok, msg, created_order = service.create_order(
         order.user_id,
         order.vehicle_plate,
@@ -57,7 +60,7 @@ def delete_order(order_id: str, _current_user: dict = Depends(require_admin)):
 def update_order_status(
     order_id: str,
     status_data: OrderStatusUpdate,
-    _current_user: dict = Depends(get_current_user),
+    _current_user: dict = Depends(require_roles("admin", "funcionario")),
 ):
     ok, msg, updated_order = service.update_order_status(
         order_id,

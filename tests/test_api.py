@@ -19,7 +19,7 @@ from carwash.repositories.sqlite_db import SQLiteDB
 class CarWashApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.temp_dir = tempfile.TemporaryDirectory()
+        cls.temp_dir = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         cls.db = SQLiteDB(os.path.join(cls.temp_dir.name, "test.sqlite3"))
         cls.db.load()
         FactoryRepo._db = cls.db
@@ -137,6 +137,24 @@ class CarWashApiTests(unittest.TestCase):
 
         self.assertEqual(missing_token.status_code, 403)
         self.assertEqual(invalid_token.status_code, 403)
+        self.assertEqual(len(self.db.data["users"]), 0)
+        self.assertEqual(len(self.db.data["accounts"]), 0)
+
+    def test_invalid_account_data_does_not_create_orphan_user(self):
+        response = self.client.post(
+            "/auth/register",
+            json={
+                "name": "Usuario Incompleto",
+                "birth_date": "10/05/1990",
+                "email": "incompleto@example.com",
+                "cpf": "98765432102",
+                "login": "incompleto",
+                "password": "fraca",
+                "role": "funcionario",
+            },
+        )
+
+        self.assertEqual(response.status_code, 400)
         self.assertEqual(len(self.db.data["users"]), 0)
         self.assertEqual(len(self.db.data["accounts"]), 0)
 

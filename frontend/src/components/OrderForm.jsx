@@ -4,6 +4,7 @@ function OrderForm({
   vehicles,
   services,
   orderMessage,
+  isSubmitting,
   onChange,
   onServiceToggle,
   onSubmit,
@@ -15,9 +16,7 @@ function OrderForm({
   return (
     <section className="card">
       <div className="card-heading">
-        <span className="card-kicker">Novo atendimento</span>
         <h2>Criar ordem de servico</h2>
-        <p>Selecione cliente, veiculo e servicos desejados.</p>
       </div>
 
       <form onSubmit={onSubmit} className="form">
@@ -49,8 +48,8 @@ function OrderForm({
               : "Selecione um usuario primeiro"}
           </option>
 
-          {filteredVehicles.map((vehicle, index) => (
-            <option key={vehicle.plate || index} value={vehicle.plate}>
+          {filteredVehicles.map((vehicle) => (
+            <option key={vehicle.plate} value={vehicle.plate}>
               {vehicle.model} - {vehicle.plate}
             </option>
           ))}
@@ -71,7 +70,9 @@ function OrderForm({
           ))}
         </div>
 
-        <button type="submit">Criar ordem</button>
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? "Criando..." : "Criar ordem"}
+        </button>
       </form>
 
       {orderMessage && <p className="message">{orderMessage}</p>}

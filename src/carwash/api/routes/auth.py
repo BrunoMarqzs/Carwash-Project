@@ -1,16 +1,16 @@
 import hmac
-import os
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from carwash.api.security import create_access_token, get_current_user
+from carwash.config import get_required_setting
 from carwash.repositories.factory_repo import FactoryRepo
 from carwash.services.auth_service import AuthService
 from carwash.services.carwash_service import CarWashService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-ADMIN_REGISTRATION_TOKEN = os.getenv("CARWASH_ADMIN_TOKEN", "1234")
+ADMIN_REGISTRATION_TOKEN = get_required_setting("CARWASH_ADMIN_TOKEN")
 
 carwash_service = CarWashService()
 auth_service = AuthService(
@@ -70,6 +70,15 @@ def register(account_data: RegisterRequest):
             status_code=403,
             detail="Token de administrador invalido.",
         )
+
+    ok, msg = auth_service.validate_account_data(
+        account_data.login,
+        account_data.password,
+        account_data.role,
+    )
+
+    if not ok:
+        raise HTTPException(status_code=400, detail=msg)
 
     ok, msg, user = carwash_service.register_user(
         account_data.name,

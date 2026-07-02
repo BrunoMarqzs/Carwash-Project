@@ -3,7 +3,6 @@ function ServiceList({ services, onDeleteService, onEditService }) {
     <section className="card">
       <div className="list-heading">
         <div>
-          <span className="card-kicker">Catalogo</span>
           <h2>Servicos cadastrados</h2>
         </div>
         <span className="count-badge">{services.length}</span>

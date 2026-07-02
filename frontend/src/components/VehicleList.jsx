@@ -3,7 +3,6 @@ function VehicleList({ vehicles, onEditVehicle, onDeleteVehicle }) {
     <section className="card">
       <div className="list-heading">
         <div>
-          <span className="card-kicker">Frota atendida</span>
           <h2>Veiculos cadastrados</h2>
         </div>
         <span className="count-badge">{vehicles.length}</span>
@@ -13,9 +12,9 @@ function VehicleList({ vehicles, onEditVehicle, onDeleteVehicle }) {
         <p>Nenhum veiculo encontrado.</p>
       ) : (
         <ul className="user-list">
-          {vehicles.map((vehicle, index) => (
+          {vehicles.map((vehicle) => (
             <li
-              key={vehicle.vehicle_id || vehicle.plate || index}
+              key={vehicle.plate}
               className="user-item"
             >
               <div>
